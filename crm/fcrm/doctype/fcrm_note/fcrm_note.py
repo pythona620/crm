@@ -12,6 +12,7 @@ class FCRMNote(Document):
 			"name",
 			"title",
 			"content",
+			"is_public",
 			"reference_doctype",
 			"reference_docname",
 			"owner",

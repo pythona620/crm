@@ -24,6 +24,17 @@ add_to_apps_screen = [
 
 export_python_type_annotations = True
 
+# Fixtures
+# --------
+fixtures = [
+	{
+		"dt": "Custom Field",
+		"filters": [
+			["dt", "in", ["File"]]
+		]
+	}
+]
+
 # Includes in <head>
 # ------------------
 
@@ -119,13 +130,13 @@ before_uninstall = "crm.uninstall.before_uninstall"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# "Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# "Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+permission_query_conditions = {
+	"FCRM Note": "crm.fcrm.doctype.fcrm_note.permissions.get_permission_query_conditions",
+}
+
+has_permission = {
+	"FCRM Note": "crm.fcrm.doctype.fcrm_note.permissions.has_permission",
+}
 
 # DocType Class
 # ---------------

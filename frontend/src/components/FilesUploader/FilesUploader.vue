@@ -176,6 +176,10 @@ const uploader = ref(null)
 const fileUploadStarted = ref(false)
 
 function attachFile(file, i) {
+  const category = file.selectedCategories && file.selectedCategories.length
+    ? file.selectedCategories.join(', ')
+    : (file.category || 'General')
+
   const args = {
     fileObj: file.fileObj || {},
     type: file.type,
@@ -184,6 +188,8 @@ function attachFile(file, i) {
     folder: props.options.folder,
     doctype: props.doctype,
     docname: props.docname,
+    description: file.description || '',
+    category: category,
   }
 
   uploader.value = new FilesUploadHandler()

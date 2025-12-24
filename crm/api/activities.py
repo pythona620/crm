@@ -311,6 +311,8 @@ def get_attachments(doctype, name):
 				"modified",
 				"creation",
 				"owner",
+				"file_description",
+				"file_category",
 			],
 		)
 		or []

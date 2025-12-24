@@ -10,6 +10,9 @@
  "field_order": [
   "title",
   "content",
+  "column_break_1",
+  "is_public",
+  "section_break_2",
   "reference_doctype",
   "reference_docname"
  ],
@@ -28,6 +31,22 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Content"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_public",
+   "fieldtype": "Check",
+   "label": "Is Public",
+   "description": "If checked, this note will be visible to all users"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Reference"
   },
   {
    "default": "CRM Lead",

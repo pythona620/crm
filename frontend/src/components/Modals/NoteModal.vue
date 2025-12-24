@@ -43,6 +43,14 @@
             "
           />
         </div>
+        <div>
+          <FormControl
+            type="checkbox"
+            v-model="_note.is_public"
+            :label="__('Is Public')"
+            :description="__('If checked, this note will be visible to all users')"
+          />
+        </div>
         <ErrorMessage class="mt-4" v-if="error" :message="__(error)" />
       </div>
     </template>
@@ -114,6 +122,7 @@ async function updateNote() {
           doctype: 'FCRM Note',
           title: _note.value.title,
           content: _note.value.content,
+          is_public: _note.value.is_public ? 1 : 0,
           reference_doctype: props.doctype,
           reference_docname: props.doc || '',
         },

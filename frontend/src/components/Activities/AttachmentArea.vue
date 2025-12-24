@@ -1,6 +1,23 @@
 <template>
   <div v-if="attachments.length">
-    <div v-for="(attachment, i) in attachments" :key="attachment.name">
+    <div class="mb-4 flex gap-2">
+      <input
+        v-model="searchQuery"
+        type="text"
+        :placeholder="__('Search by name or description...')"
+        class="form-input flex-1"
+      />
+      <select
+        v-model="selectedCategory"
+        class="form-select w-48"
+      >
+        <option value="">{{ __('All Categories') }}</option>
+        <option v-for="cat in categories" :key="cat" :value="cat">
+          {{ __(cat) }}
+        </option>
+      </select>
+    </div>
+    <div v-for="(attachment, i) in filteredAttachments" :key="attachment.name">
       <div
         class="activity flex justify-between gap-2 hover:bg-surface-menu-bar rounded text-base p-2.5 cursor-pointer"
         @click="openFile(attachment)"
@@ -25,6 +42,18 @@
           <div class="flex flex-col justify-center gap-1 truncate">
             <div class="text-base text-ink-gray-8 truncate">
               {{ attachment.file_name }}
+            </div>
+            <div v-if="attachment.file_description" class="text-sm text-ink-gray-6 italic truncate">
+              {{ attachment.file_description }}
+            </div>
+            <div v-if="attachment.file_category" class="flex flex-wrap gap-1">
+              <span
+                v-for="tag in getCategoryTags(attachment.file_category)"
+                :key="tag"
+                class="inline-flex items-center px-2 py-0.5 text-xs bg-surface-blue text-ink-blue-8 rounded"
+              >
+                {{ tag }}
+              </span>
             </div>
             <div class="mb-1 text-sm text-ink-gray-5">
               {{ convertSize(attachment.file_size) }}
@@ -67,7 +96,7 @@
         </div>
       </div>
       <div
-        v-if="i < attachments.length - 1"
+        v-if="i < filteredAttachments.length - 1"
         class="mx-2 h-px border-t border-outline-gray-modals"
       />
     </div>
@@ -80,12 +109,62 @@ import FileVideoIcon from '@/components/Icons/FileVideoIcon.vue'
 import { globalStore } from '@/stores/global'
 import { call, Tooltip } from 'frappe-ui'
 import { formatDate, timeAgo, convertSize, isImage } from '@/utils'
+import { ref, computed } from 'vue'
 
 const props = defineProps({
   attachments: Array,
 })
 
 const emit = defineEmits(['reload'])
+
+const searchQuery = ref('')
+const selectedCategory = ref('')
+
+const categories = [
+  'General',
+  'Contract',
+  'Invoice',
+  'Proposal',
+  'Presentation',
+  'Report',
+  'Image',
+  'Video',
+  'Audio',
+  'Document',
+  'Spreadsheet',
+  'Other',
+]
+
+function getCategoryTags(categoryString) {
+  if (!categoryString) return []
+  return categoryString.split(',').map(tag => tag.trim()).filter(tag => tag)
+}
+
+const filteredAttachments = computed(() => {
+  if (!props.attachments) return []
+
+  let filtered = props.attachments
+
+  // Filter by search query
+  if (searchQuery.value) {
+    const query = searchQuery.value.toLowerCase()
+    filtered = filtered.filter(attachment => {
+      const name = attachment.file_name?.toLowerCase() || ''
+      const description = attachment.file_description?.toLowerCase() || ''
+      return name.includes(query) || description.includes(query)
+    })
+  }
+
+  // Filter by category
+  if (selectedCategory.value) {
+    filtered = filtered.filter(attachment => {
+      const categories = getCategoryTags(attachment.file_category)
+      return categories.includes(selectedCategory.value)
+    })
+  }
+
+  return filtered
+})
 
 const { $dialog } = globalStore()
 
